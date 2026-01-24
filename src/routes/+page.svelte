@@ -1,7 +1,11 @@
 <script lang="ts">
+	import jouyou, { type KanjiInfo } from "$lib/assets/jouyou";
 	import KanjiGroupsSelector from "$lib/components/KanjiGroupsSelector.svelte";
 	import KanjiStrokeOrderPicker from "$lib/components/KanjiStrokeOrderPicker.svelte";
 	import { onMount } from "svelte";
+
+	let kanjiDataset = $state({} as Record<string, KanjiInfo>);
+	jouyou.then((d) => (kanjiDataset = d));
 
 	let selectedKanji = $state("");
 	let selectedKanjiArray: string[] = $state([]);
@@ -36,6 +40,18 @@
 </script>
 
 <button id="show-dialog-button" commandfor="kanji-selector-dialog" command="show-modal">Change Kanji Set</button>
+<div style="position: relative">
+	{#if currentKanji}
+		{#key currentKanji}
+			{@const info = kanjiDataset[currentKanji!]}
+			<div class="kanji-info" in:fade|global out:fade|global={{ absolute: true }}>
+				<span class="small">({info.grade}) 「{currentKanji}」</span> {info.meaning?.join("; ")}<br />
+				{info.onyomi?.join("、")}<br />
+				{info.kunyomi?.join("、")}
+			</div>
+		{/key}
+	{/if}
+</div>
 <div class="center">
 	<div id="stroke-order-picker">
 		{#if currentKanji}
@@ -70,8 +86,20 @@
 		margin: 16px auto;
 	}
 
+	.kanji-info {
+		height: 120px;
+		margin-inline: 50px;
+		text-align: center;
+		font-size: 150%;
+	}
+
+	span.small {
+		font-size: 80%;
+		color: #777;
+	}
+
 	.center {
-		height: calc(100dvh - 100px);
+		height: calc(100dvh - 200px);
 		width: calc(100dvw - 10px);
 		margin: auto;
 		display: flex;

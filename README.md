@@ -18,3 +18,16 @@ KanjiVG by Ulrich Apel is licensed under CC-BY-SA 3.0 and its license is
 provided as-is in `/static/kanjivg/COPYING`. Its homepage is
 https://kanjivg.tagaini.net/ and its repo is
 https://github.com/KanjiVG/kanjivg.
+
+
+## KANJIDIC
+
+This application uses a dataset derived from the KANJIDIC project which
+includes the readings and meanings of kanji (the 2,136 jouyou kanji).
+The dataset is in a single file: `/static/kanjidic/jouyou.json`.
+It is based off http://www.edrdg.org/kanjidic/kanjidic2.xml.gz.
+The JSON dataset is a separate work from this GPL-licenced application.
+
+KANJIDIC by EDRDG of Monash University is licenced under
+[CC-BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+The project's homepage is https://www.edrdg.org/wiki/KANJIDIC_Project.html.

@@ -1,10 +1,10 @@
 <script lang="ts">
-	import jouyou, { type Stroke } from "$lib/assets/jouyou";
-	let kanjiDataset = $state({} as Record<string, Stroke[]>);
+	import jouyou, { type KanjiInfo } from "$lib/assets/jouyou";
+	let kanjiDataset = $state({} as Record<string, KanjiInfo>);
 	jouyou.then((d) => (kanjiDataset = d));
 
 	const { kanji, oncomplete }: { kanji: string; oncomplete: (mistakeMade: boolean) => any } = $props();
-	let kanjiStrokes = $derived(kanjiDataset[kanji]);
+	let kanjiStrokes = $derived(kanjiDataset[kanji]?.strokes);
 
 	let focusedStrokeEnd = $state({ i: -1, isStart: false });
 	let filledInStrokes = $state(0);
