@@ -19,6 +19,19 @@
 		}
 		currentKanji = selectedKanjiArray[Math.floor(selectedKanjiArray.length * Math.random())];
 		currentKanjiToken = Math.random();
+		if (currentKanji && mistakeMade) return; // repeat same kanji when a mistake is made
+
+		const currentKanjiIndex = selectedKanjiArray.indexOf(currentKanji!);
+		if (currentKanjiIndex === -1) {
+			// select random kanji
+			currentKanji = selectedKanjiArray[Math.floor(selectedKanjiArray.length * Math.random())];
+		} else {
+			// select random kanji other than the current one
+			const randIdx = Math.floor((selectedKanjiArray.length - 1) * Math.random());
+			if (randIdx === currentKanjiIndex) currentKanji = selectedKanjiArray.at(-1);
+			else currentKanji = selectedKanjiArray[randIdx];
+		}
+		getSelection()?.empty();
 	}
 
 	function fade(node: HTMLElement, { absolute }: { absolute?: boolean } = {}) {
